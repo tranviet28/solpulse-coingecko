@@ -1,0 +1,14 @@
+{
+  "name": "solpulse-coingecko",
+  "version": "1.0.0",
+  "description": "SolPulse — Solana Long-Tail Launchpad Survival, Narrative Rotation & On-Chain Mint Risk Intelligence powered by CoinGecko API",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

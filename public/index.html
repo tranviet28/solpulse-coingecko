@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SolPulse — Solana Long-Tail Survival &amp; Narrative Rotation Intelligence</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>SolPulse</h1>
+        <p class="subtitle">Solana Long-Tail Launchpad Survival, Narrative Rotation &amp; On-Chain Mint Risk</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="dataModeBadge" class="badge">Loading CoinGecko API...</span>
+      <button id="connectWalletBtn" class="btn btn-primary">Connect Phantom Wallet</button>
+      <button id="refreshBtn" class="btn">Refresh Live</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card"><span class="kpi-label">SOL Spot (24h)</span><strong id="kpiSol">--</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Pool Survival Rate</span><strong id="kpiSurvival">--</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Median Pool Reserve</span><strong id="kpiMedianReserve">--</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Rotation Leader</span><strong id="kpiLeader">--</strong></div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="survival">1. Launchpad Survival</button>
+      <button class="tab" data-tab="rotation">2. Narrative Rotation</button>
+      <button class="tab" data-tab="auditor">3. Solana Mint &amp; Wallet Auditor</button>
+      <button class="tab" data-tab="brief">4. Data Story &amp; Live Embeds</button>
+    </nav>
+
+    <!-- TAB 1: LAUNCHPAD SURVIVAL -->
+    <section class="panel active" id="tab-survival">
+      <div class="panel-head">
+        <div>
+          <h2>Solana DEX / Launchpad Cohort Survival</h2>
+          <p class="muted">Survival threshold: &ge; $10K live pool reserve and &ge; 20 daily swaps. Click any pool to inspect its SPL / Token-2022 mint authorities directly on Solana Mainnet RPC.</p>
+        </div>
+        <div class="filters">
+          <select id="dexFilter"><option value="ALL">All Venues</option></select>
+          <select id="gradeFilter">
+            <option value="ALL">All Grades</option>
+            <option value="HEALTHY">HEALTHY</option>
+            <option value="SPECULATIVE">SPECULATIVE</option>
+            <option value="FRAGILE">FRAGILE</option>
+            <option value="CRITICAL">CRITICAL</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="venue-grid" id="venueGrid"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pair / Mint</th>
+              <th>Venue</th>
+              <th>Source</th>
+              <th>Price / 24h</th>
+              <th>Reserve USD</th>
+              <th>24h Volume</th>
+              <th>Buy Pressure</th>
+              <th>Health Score</th>
+              <th>Risk Flags</th>
+              <th>Solana RPC</th>
+            </tr>
+          </thead>
+          <tbody id="poolTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: NARRATIVE ROTATION -->
+    <section class="panel" id="tab-rotation">
+      <div class="panel-head">
+        <div>
+          <h2>Solana Sector &amp; Narrative Rotation</h2>
+          <p class="muted">Ranks CoinGecko sector categories by 24h market-cap momentum and Vol/MCap turnover velocity to identify capital rotation early.</p>
+        </div>
+      </div>
+      <div id="narrativeBars" class="bar-list"></div>
+
+      <h3 class="subhead">Top Active Solana Ecosystem Assets (CoinGecko Live)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Price USD</th>
+              <th>24h</th>
+              <th>7d</th>
+              <th>Market Cap</th>
+              <th>24h Volume</th>
+              <th>7d Sparkline</th>
+            </tr>
+          </thead>
+          <tbody id="ecosystemBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: SOLANA MINT & WALLET AUDITOR -->
+    <section class="panel" id="tab-auditor">
+      <div class="auditor-grid">
+        <div class="card">
+          <h3>SPL / Token-2022 Mint Authority Inspector</h3>
+          <p class="muted">Queries Solana Mainnet RPC <code>getAccountInfo(jsonParsed)</code> + CoinGecko Onchain Pools in parallel to verify Mint Authority, Freeze Authority, and Token-2022 Permanent Delegate / Transfer Fee hooks.</p>
+          <div class="input-row">
+            <input id="mintInput" type="text" placeholder="Enter Solana SPL Mint Address (Base58)..." />
+            <button id="inspectMintBtn" class="btn btn-primary">Inspect Mint</button>
+          </div>
+          <div class="quick-pills">
+            <button class="pill" data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+            <button class="pill" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+            <button class="pill" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+          </div>
+          <div id="mintResult" class="result-box muted">Select a pool from Tab 1 or enter any Solana SPL mint above.</div>
+        </div>
+
+        <div class="card">
+          <h3>Solana Wallet Holdings Valuation</h3>
+          <p class="muted">Inspect any Solana Mainnet wallet (or connect Phantom) to fetch SOL + SPL / Token-2022 balances valued via CoinGecko spot prices.</p>
+          <div class="input-row">
+            <input id="walletInput" type="text" placeholder="Enter Solana Wallet Pubkey (Base58)..." />
+            <button id="inspectWalletBtn" class="btn btn-primary">Inspect Wallet</button>
+          </div>
+          <div id="walletResult" class="result-box muted">Connect Phantom or paste any Solana public address.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DATA STORY & LIVE EMBEDS -->
+    <section class="panel" id="tab-brief">
+      <div class="auditor-grid">
+        <div class="card">
+          <h3>Auto-Generated Daily Market Brief &amp; X Thread</h3>
+          <p class="muted">Synthesized deterministically from live CoinGecko API data — zero fabricated metrics.</p>
+          <div class="btn-row">
+            <button id="copyThreadBtn" class="btn btn-primary">Copy X Thread</button>
+            <button id="copyMdBtn" class="btn">Copy Markdown Report</button>
+          </div>
+          <pre id="briefOutput" class="code-box"></pre>
+        </div>
+
+        <div class="card">
+          <h3>Drop-In Live Chart Embed for Writers &amp; Newsletters</h3>
+          <p class="muted">Always stays current after publishing via <code>/embed/chart.svg</code> and <code>/embed/card</code>, plus Solana Blinks metadata at <code>/api/actions/inspect</code>.</p>
+          <div class="embed-preview">
+            <img id="embedImg" src="/embed/chart.svg" alt="SolPulse Live Narrative Rotation Chart" />
+          </div>
+          <label class="muted">HTML / Substack / Ghost Iframe Snippet:</label>
+          <pre id="embedCode" class="code-box small"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>SolPulse — Built for the CoinGecko Long Tail Hackathon on Solana</span>
+    <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" class="cg-attr">Powered by CoinGecko API</a>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
